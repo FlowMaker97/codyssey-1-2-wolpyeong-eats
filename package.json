@@ -1,0 +1,22 @@
+{
+  "name": "wolpyeong-eats",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "월평동 교육장 맛집 노트 (Wolpyeong Eats) — React SPA",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.3.5"
+  }
+}
