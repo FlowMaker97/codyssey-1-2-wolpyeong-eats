@@ -1,5 +1,7 @@
 # 월평동 교육장 맛집 노트 (Wolpyeong Eats)
 
+**배포 주소:** [https://codyssey-1-2-wolpyeong-eats.vercel.app](https://codyssey-1-2-wolpyeong-eats.vercel.app)
+
 Codyssey Mission 1-2 **「버튼 누르면 화면이 스르륵 바뀌는 요즘 웹사이트 만들기」** 과제용 React SPA입니다.  
 대전 월평동 교육장을 기준으로 북쪽·남쪽 맛집을 기록하고, 검색·필터·상세·등록·수정·삭제까지 한 흐름으로 이어집니다.
 
@@ -16,6 +18,7 @@ Codyssey Mission 1-2 **「버튼 누르면 화면이 스르륵 바뀌는 요즘 
 | 핵심 UX | React Router로 페이지를 갈아끼우는 SPA. 새로고침 없이 화면이 전환됩니다. |
 | 데이터 | Supabase Postgres `restaurants` 테이블 + Auth |
 | 공개 범위 | 목록·상세는 누구나 조회. 등록·수정·삭제·프로필은 로그인 후 이용 |
+| 배포 URL | [https://codyssey-1-2-wolpyeong-eats.vercel.app](https://codyssey-1-2-wolpyeong-eats.vercel.app) |
 
 ### 기술 스택
 
@@ -116,6 +119,8 @@ anon key는 브라우저에 노출되는 공개 키입니다. 실제 보호는 R
 
 ### 3-4. Vercel 배포
 
+라이브 배포: [https://codyssey-1-2-wolpyeong-eats.vercel.app](https://codyssey-1-2-wolpyeong-eats.vercel.app)
+
 1. 이 저장소를 Vercel에 연결합니다.
 2. Framework Preset은 Vite, Build Command는 `npm run build`, Output Directory는 `dist`입니다.
 3. Environment Variables에 아래 두 값을 넣습니다.
@@ -123,7 +128,7 @@ anon key는 브라우저에 노출되는 공개 키입니다. 실제 보호는 R
    - `VITE_SUPABASE_ANON_KEY`
 4. 배포합니다.
 
-`vercel.json`의 `rewrites`가 모든 경로를 `/index.html`로 보내므로 `/restaurants`, `/login`을 새로고침해도 앱이 열립니다. Netlify는 `public/_redirects`의 `/* /index.html 200`이 같은 역할을 합니다.
+`vercel.json`의 `rewrites`가 모든 경로를 `/index.html`로 보내므로 `/restaurants`, `/restaurants/:id`, `/login`, `/does-not-exist`를 새로고침해도 앱이 열립니다. Netlify는 `public/_redirects`의 `/* /index.html 200`이 같은 역할을 합니다.
 
 ---
 
