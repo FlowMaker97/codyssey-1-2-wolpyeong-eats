@@ -88,6 +88,9 @@ export default function RestaurantDetailPage() {
     )
   }
 
+  const address = restaurant.address?.trim()
+  const mapQuery = encodeURIComponent(`${restaurant.name.trim()} ${address || '대전 월평동'}`)
+
   return (
     <div className="page">
       <p className="breadcrumb">
@@ -110,7 +113,20 @@ export default function RestaurantDetailPage() {
         <dl className="detail-grid">
           <div>
             <dt>주소</dt>
-            <dd>{restaurant.address}</dd>
+            <dd>
+              {address || '주소 정보 없음'}
+              <div className="detail-map">
+                <a
+                  className="btn btn-primary btn-md"
+                  href={`https://map.naver.com/p/search/${mapQuery}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${restaurant.name} 네이버 지도에서 보기 (새 탭)`}
+                >
+                  네이버 지도에서 보기 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </dd>
           </div>
           <div>
             <dt>가격</dt>
