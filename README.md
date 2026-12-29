@@ -20,6 +20,17 @@ Codyssey Mission 1-2 **「버튼 누르면 화면이 스르륵 바뀌는 요즘 
 | 공개 범위 | 목록·상세는 누구나 조회. 등록·수정·삭제·프로필은 로그인 후 이용 |
 | 배포 URL | [https://codyssey-1-2-wolpyeong-eats.vercel.app](https://codyssey-1-2-wolpyeong-eats.vercel.app) |
 
+### 네이버 지도에서 식당 찾기
+
+맛집 목록에서 카드를 누른 뒤 상세 화면의 주소 아래 **네이버 지도에서 보기 ↗**를 선택하세요.
+로그인 없이 새 탭에서 검색 결과가 열리고 기존 탭에는 상세 화면이 남습니다.
+
+현재 데이터에는 네이버 장소 URL이 없어 식당명과 주소를 함께 검색합니다.
+한밭대로·월평로·월평중로·월평서로와 해당 번길로 시작하는 짧은 주소에는 검색할 때만 `대전 서구`를 붙입니다.
+예를 들어 `조풍연실비집 대전 서구 한밭대로570번길 32`로 검색합니다. 주소가 비어 있으면
+식당명 뒤에 `대전 월평동`을 붙입니다. 검색어는 `encodeURIComponent`로 인코딩하며
+같은 이름의 식당이 여러 곳이면 결과에서 주소를 확인하세요. 지도 API 키, SDK, 결제 설정은 필요 없습니다.
+
 ### 기술 스택
 
 - React 18 + Vite (JavaScript, `.jsx` / `.js`)
@@ -206,7 +217,7 @@ anon key는 브라우저에 노출되는 공개 키입니다. 실제 보호는 R
 | --- | --- | --- |
 | `HomePage.jsx` | `/` | 소개, 구역 통계, 바로가기, 평점 높은 맛집 미리보기 |
 | `RestaurantListPage.jsx` | `/restaurants` | 검색, 구역/분류 필터, 정렬, 실시간 개수 |
-| `RestaurantDetailPage.jsx` | `/restaurants/:id` | 상세, 수정 링크, 삭제 확인 상자 |
+| `RestaurantDetailPage.jsx` | `/restaurants/:id` | 상세, 네이버 지도 검색, 수정 링크, 삭제 확인 상자 |
 | `RestaurantCreatePage.jsx` | `/restaurants/new` | 등록 폼 (`ProtectedRoute`) |
 | `RestaurantEditPage.jsx` | `/restaurants/:id/edit` | 수정 폼 (`ProtectedRoute`) |
 | `LoginPage.jsx` | `/login` | 로그인·회원가입 탭 |

@@ -88,6 +88,12 @@ export default function RestaurantDetailPage() {
     )
   }
 
+  const address = restaurant.address?.trim()
+  // 월평동 도로명으로 시작하는 축약 주소만 검색할 때 지역을 보완한다.
+  const localStreet = /^(?:한밭대로|월평(?:중|서)?로)(?:[0-9]+번길)?\s+\d/
+  const mapAddress = localStreet.test(address) ? `대전 서구 ${address}` : address || '대전 월평동'
+  const mapQuery = encodeURIComponent(`${restaurant.name.trim()} ${mapAddress}`)
+
   return (
     <div className="page">
       <p className="breadcrumb">
@@ -110,7 +116,20 @@ export default function RestaurantDetailPage() {
         <dl className="detail-grid">
           <div>
             <dt>주소</dt>
-            <dd>{restaurant.address}</dd>
+            <dd>
+              {address || '주소 정보 없음'}
+              <div className="detail-map">
+                <a
+                  className="btn btn-primary btn-md"
+                  href={`https://map.naver.com/p/search/${mapQuery}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${restaurant.name} 네이버 지도에서 보기 (새 탭)`}
+                >
+                  네이버 지도에서 보기 <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </dd>
           </div>
           <div>
             <dt>가격</dt>
