@@ -89,7 +89,10 @@ export default function RestaurantDetailPage() {
   }
 
   const address = restaurant.address?.trim()
-  const mapQuery = encodeURIComponent(`${restaurant.name.trim()} ${address || '대전 월평동'}`)
+  // 월평동 도로명으로 시작하는 축약 주소만 검색할 때 지역을 보완한다.
+  const localStreet = /^(?:한밭대로|월평(?:중|서)?로)(?:[0-9]+번길)?\s+\d/
+  const mapAddress = localStreet.test(address) ? `대전 서구 ${address}` : address || '대전 월평동'
+  const mapQuery = encodeURIComponent(`${restaurant.name.trim()} ${mapAddress}`)
 
   return (
     <div className="page">
